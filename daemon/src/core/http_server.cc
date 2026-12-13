@@ -273,14 +273,38 @@ std::string ExtractQueryParam(const std::string& query, const std::string& key) 
   return "";
 }
 
+bool IsValidTcpPortStr(const std::string& port_str) {
+  if (port_str.empty() || port_str.size() > 5) return false;
+  unsigned long val = 0;
+  for (char c : port_str) {
+    if (c < '0' || c > '9') return false;
+    val = val * 10UL + static_cast<unsigned long>(c - '0');
+  }
+  return val >= 1UL && val <= 65535UL;
+}
+
 bool IsAllowedLoopbackHost(const std::string& host_hdr) {
   if (host_hdr.empty()) return true;
   std::string h = ToLower(Trim(host_hdr));
-  auto colon = h.rfind(':');
-  if (colon != std::string::npos && h.find(']') == std::string::npos) {
+  if (!h.empty() && h.front() == '[') {
+    auto rbracket = h.find(']');
+    if (rbracket == std::string::npos) return false;
+    std::string addr = h.substr(0, rbracket + 1);
+    std::string rest = h.substr(rbracket + 1);
+    if (!rest.empty()) {
+      if (rest.front() != ':' || !IsValidTcpPortStr(rest.substr(1))) {
+        return false;
+      }
+    }
+    return addr == "[::1]";
+  }
+  auto colon = h.find(':');
+  if (colon != std::string::npos) {
+    if (h.find(':', colon + 1) != std::string::npos) return false;
+    if (!IsValidTcpPortStr(h.substr(colon + 1))) return false;
     h = h.substr(0, colon);
   }
-  return (h == "127.0.0.1" || h == "localhost" || h == "[::1]");
+  return (h == "127.0.0.1" || h == "localhost");
 }
 
 void SendHttpJson(int fd, int status, const std::string& reason, const std::string& json_body) {
@@ -405,10 +429,13 @@ void HttpServer::HandleClient(int fd) {
 
   std::string raw;
   char buf[4096];
+  constexpr std::size_t kMaxHttpRequestBytes = 524288;
   std::size_t header_end = std::string::npos;
   std::size_t content_length = 0;
+  bool bad_content_length = false;
+  bool payload_too_large = false;
 
-  while (raw.size() < 524288) {
+  while (raw.size() < kMaxHttpRequestBytes) {
 #if defined(_WIN32)
     const int n = ::recv(static_cast<SOCKET>(fd), buf, static_cast<int>(sizeof(buf)), 0);
 #else
@@ -425,16 +452,48 @@ void HttpServer::HandleClient(int fd) {
           auto colon = line.find(':');
           if (colon != std::string::npos) {
             if (ToLower(Trim(line.substr(0, colon))) == "content-length") {
-              content_length = static_cast<std::size_t>(
-                  std::strtoull(Trim(line.substr(colon + 1)).c_str(), nullptr, 10));
+              std::string cl_val = Trim(line.substr(colon + 1));
+              if (cl_val.empty()) {
+                bad_content_length = true;
+                break;
+              }
+              std::size_t parsed = 0;
+              for (char c : cl_val) {
+                if (c < '0' || c > '9') {
+                  bad_content_length = true;
+                  break;
+                }
+                const std::size_t digit = static_cast<std::size_t>(c - '0');
+                if (parsed > (kMaxHttpRequestBytes - digit) / 10) {
+                  payload_too_large = true;
+                  break;
+                }
+                parsed = parsed * 10 + digit;
+              }
+              if (bad_content_length || payload_too_large) break;
+              content_length = parsed;
             }
           }
         }
+        if (bad_content_length || payload_too_large) break;
+        if (content_length > kMaxHttpRequestBytes - (header_end + 4)) {
+          payload_too_large = true;
+          break;
+        }
       }
     }
-    if (header_end != std::string::npos && raw.size() >= header_end + 4 + content_length) {
+    if (header_end != std::string::npos && raw.size() - (header_end + 4) >= content_length) {
       break;
     }
+  }
+
+  if (bad_content_length) {
+    SendHttpJson(fd, 400, "Bad Request", "{\"error\":\"Invalid Content-Length header\"}");
+    return;
+  }
+  if (payload_too_large) {
+    SendHttpJson(fd, 413, "Payload Too Large", "{\"error\":\"Request payload exceeds loopback limit\"}");
+    return;
   }
 
   if (header_end == std::string::npos) {
