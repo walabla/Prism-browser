@@ -79,7 +79,7 @@ void RunWorker(
   }
 
   const uint64_t base_seed =
-      0x9E3779B97F4A7C15ULL * static_cast<uint64_t>(thread_index + 1);
+      UINT64_C(0x9E3779B97F4A7C15) * static_cast<uint64_t>(thread_index + 1);
   const float kNanF = std::numeric_limits<float>::quiet_NaN();
   const float kInfF = std::numeric_limits<float>::infinity();
   const std::array<std::array<float, 2>, 8> kInvalidAliasedRanges = {{
@@ -102,7 +102,7 @@ void RunWorker(
 
   for (int i = 0; i < kIterations; ++i) {
     const uint64_t seed =
-        base_seed ^ (static_cast<uint64_t>(i) * 0x100000001B3ULL);
+        base_seed ^ (static_cast<uint64_t>(i) * UINT64_C(0x100000001B3));
 
     // ---- Null & empty-string safety under concurrency --------------------
     if (prism_timing_clamp_microseconds(1.0, nullptr) !=

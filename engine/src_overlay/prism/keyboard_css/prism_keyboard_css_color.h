@@ -1,6 +1,6 @@
 // Copyright 2026 Prism Browser Contributors. SPDX-License-Identifier: MIT OR Apache-2.0
 // Copyright 2026 Prism Browser Authors. All rights reserved.
-// Prism Browser v16.0.0 (Wave 13) — Standalone Keyboard Layout, CSS Media
+// Prism Browser — Standalone Keyboard Layout, CSS Media
 // Query Coherence, and CSS System Color/Font Synthesis Module.
 
 #ifndef PRISM_KEYBOARD_CSS_PRISM_KEYBOARD_CSS_COLOR_H_

@@ -315,7 +315,7 @@ void TestFarblingLatency() {
   int mismatches = 0;
   const auto start = std::chrono::steady_clock::now();
   for (int i = 0; i < kIterations; ++i) {
-    const uint64_t seed = 0xABCDEF0123456789ULL ^ static_cast<uint64_t>(i);
+    const uint64_t seed = UINT64_C(0xABCDEF0123456789) ^ static_cast<uint64_t>(i);
     if (prism_canvas_verify_determinism(seed, 64, 64) != 1) {
       ++mismatches;
     }

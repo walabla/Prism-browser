@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v0.1.0-alpha.8 — Localization Table
+// Prism Browser v0.1.0-alpha.90 — Localization Table
 // Zero third-party Dart dependencies (Flutter SDK only).
 
 import 'package:flutter/material.dart';
 
-/// 6-language localization table for Prism Browser Studio v0.1.0-alpha.8:
+/// 6-language localization table for Prism Browser Studio v0.1.0-alpha.90:
 /// English (en), Hindi (hi), German (de), Japanese (ja), Spanish (es), Chinese (zh).
 class PrismL10n {
   const PrismL10n(this.localeCode);

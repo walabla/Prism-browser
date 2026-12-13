@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v0.1.0-alpha.7 — C++20 prismd Control Plane /api/v1/* Data Models
+// Prism Browser v0.1.0-alpha.90 — C++20 prismd Control Plane /api/v1/* Data Models
 // Zero third-party Dart packages (Flutter SDK foundation only).
 
 import 'package:flutter/foundation.dart';
 
 const Object _unset = Object();
 
-const String kPrismSchemaVersion = '0.1.0-alpha.7';
+const String kPrismSchemaVersion = '0.1.0-alpha.90';
 
 String _asString(dynamic value, [String fallback = '']) =>
     value == null ? fallback : value.toString();

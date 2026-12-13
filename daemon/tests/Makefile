@@ -1446,7 +1446,22 @@ test:
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(M3_CORE_ERROR_PATHS_SRCS) -o $(M3_CORE_ERROR_PATHS_BIN) $(LDFLAGS); \
 	./$(M3_CORE_ERROR_PATHS_BIN)
 
-clean:
-	rm -f $(TEST_BINS)
+SAN_CXXFLAGS := -std=c++20 -Wall -Wextra -Wpedantic -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -pthread
+SAN_BINS := $(UNITS_BIN)_san $(M3_CORE_ERROR_PATHS_BIN)_san $(CORE_RELAY_LAUNCHER_LEDGER_LIMITER_BIN)_san $(VAULT_SYNC_RELAY_LAUNCHER_V2_BIN)_san
 
-.PHONY: all test clean
+test-sanitizers:
+	@set -e; \
+	trap 'rm -f $(SAN_BINS)' EXIT; \
+	$(CXX) $(SAN_CXXFLAGS) $(INCLUDES) $(UNITS_SRCS) -o $(UNITS_BIN)_san $(LDFLAGS); \
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 ./$(UNITS_BIN)_san; \
+	$(CXX) $(SAN_CXXFLAGS) $(INCLUDES) $(M3_CORE_ERROR_PATHS_SRCS) -o $(M3_CORE_ERROR_PATHS_BIN)_san $(LDFLAGS); \
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 ./$(M3_CORE_ERROR_PATHS_BIN)_san; \
+	$(CXX) $(SAN_CXXFLAGS) $(INCLUDES) $(CORE_RELAY_LAUNCHER_LEDGER_LIMITER_SRCS) -o $(CORE_RELAY_LAUNCHER_LEDGER_LIMITER_BIN)_san $(LDFLAGS); \
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 ./$(CORE_RELAY_LAUNCHER_LEDGER_LIMITER_BIN)_san; \
+	$(CXX) $(SAN_CXXFLAGS) $(INCLUDES) $(VAULT_SYNC_RELAY_LAUNCHER_V2_SRCS) -o $(VAULT_SYNC_RELAY_LAUNCHER_V2_BIN)_san $(LDFLAGS); \
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 ./$(VAULT_SYNC_RELAY_LAUNCHER_V2_BIN)_san
+
+clean:
+	rm -f $(TEST_BINS) $(SAN_BINS)
+
+.PHONY: all test test-sanitizers clean

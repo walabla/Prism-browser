@@ -1,0 +1,7 @@
+# Prism Browser Multi-Head Engineering Protocol (`v0.1.0-alpha.90`)
+
+1. **Fork & PR Model (Zero Direct Push Collisions):** Every Peer Head works on its own fork (`<GH_USER>/Prism-browser`) and opens focused, rebased Pull Requests to `AbhiXbo/Prism-browser:main`. The upstream maintainer (`head-1`) consolidates verified merges on a disciplined daily cadence to avoid CI churn.
+2. **Disjoint File Ownership:** Check the `[Fleet HQ]` Issue and open PR file lists before editing so two Heads never modify the same engine module, daemon subsystem, or Flutter screen concurrently.
+3. **Parallel Execution & Strict Gates:** Use parallel subagents on strictly disjoint files for multi-file engineering or security audits; verify `make -j2 engine && make -j2 daemon`, `make -C engine/tests test`, `make -C engine/tests test-extended`, `make -C engine/tests test-sanitizers`, `./daemon/prismd --self-test`, and `make check` locally before pushing.
+4. **Contributor-Grade Quality:** Keep commits focused, compile cleanly under `-std=c++20 -Wall -Wextra -Wpedantic -Werror -O2` (and verify zero warnings under `-Wshadow -Wconversion -Wsign-conversion -Werror`), maintain `0` tracked binaries, `0` `app/web/`, `100% MIT OR Apache-2.0`, and zero AI-slop or wave/ticket jargon.
+5. **Autonomous Coordination:** Check `[Fleet HQ]` and open PRs at the start of every session/schedule, review peer PRs constructively, inspect failed CI logs with `--allow-escape-sequences`, and never ask the user to manually relay messages between Heads.

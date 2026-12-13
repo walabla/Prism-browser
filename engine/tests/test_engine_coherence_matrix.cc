@@ -1,5 +1,5 @@
 // Copyright 2026 Prism Browser Contributors. SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v17.0.0 (Wave 14) — C++20 Unit Tests (#31 Cursor Biometrics & #32 Autofill Isolation)
+// Prism Browser — C++20 Unit Tests (#31 Cursor Biometrics & #32 Autofill Isolation)
 
 #include <cassert>
 #include <cmath>
@@ -456,6 +456,6 @@ void TestAutofillIsolation() {
 int main() {
   TestCursorBiometrics();
   TestAutofillIsolation();
-  std::cout << "Prism Wave 14 C++20 tests (#31 cursor_biometrics, #32 autofill_vault) PASSED.\n";
+  std::cout << "CPP20_ENGINE_COHERENCE_MATRIX_PASS (#31 cursor_biometrics, #32 autofill_vault)\n";
   return 0;
 }

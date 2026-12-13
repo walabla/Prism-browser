@@ -1,6 +1,6 @@
 // Copyright 2026 Prism Browser Contributors. SPDX-License-Identifier: MIT OR Apache-2.0
 // Copyright (c) 2026 Prism Browser Authors. All rights reserved.
-// Prism Browser v16.0.0 (Wave 13)
+// Prism Browser
 
 #include "prism_socks5_rfc1929_media_caps.h"
 

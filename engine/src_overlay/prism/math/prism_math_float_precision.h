@@ -1,6 +1,6 @@
 // Copyright 2026 Prism Browser Contributors. SPDX-License-Identifier: MIT OR Apache-2.0
 // Copyright 2026 Prism Browser Authors. All rights reserved.
-// Prism Browser v11.0.0 (Wave 8) - Deterministic ULP-Normalized Math Module
+// Prism Browser - Deterministic ULP-Normalized Math Module
 //
 // Standalone, zero-dependency C++20 module providing deterministic IEEE-754
 // binary64 transcendental math functions normalized to target OS libm profiles

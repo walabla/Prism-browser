@@ -699,7 +699,7 @@ void TestProfileLoaderInvariants() {
   PRISM_CHECK(!PrismProfileLoader::ParseJson(R"({"os_family": "windows"})").ok);
 
   const std::string sample_json = R"JSON({
-    "profile_id": "prof-v005-alpha",
+    "profile_id": "prof-loader-alpha",
     "anchor_id": "win11-rtx4090-us",
     "os_family": "windows",
     "platform": "Win32",
@@ -722,7 +722,7 @@ void TestProfileLoaderInvariants() {
   const auto parsed = PrismProfileLoader::ParseJson(sample_json, "<unit-test>");
   PRISM_CHECK(parsed.ok);
   PRISM_CHECK(parsed.profile != nullptr);
-  PRISM_CHECK(parsed.profile->profile_id == "prof-v005-alpha");
+  PRISM_CHECK(parsed.profile->profile_id == "prof-loader-alpha");
   PRISM_CHECK(parsed.profile->os_family_enum == OsFamily::kWindows);
   PRISM_CHECK(parsed.profile->webrtc_policy_enum == WebRtcPolicy::kProxyOnly);
   PRISM_CHECK(parsed.profile->cpu_cores == 16U);
@@ -757,7 +757,7 @@ void TestProfileLoaderInvariants() {
 
   // File load + InitializeFromFile + GetActive lifecycle.
   const std::filesystem::path tmp_path =
-      std::filesystem::temp_directory_path() / "prism_v005_loader_test.json";
+      std::filesystem::temp_directory_path() / "prism_profile_loader_test.json";
   {
     std::ofstream ofs(tmp_path);
     ofs << sample_json;
@@ -766,7 +766,7 @@ void TestProfileLoaderInvariants() {
   std::filesystem::remove(tmp_path);
   PRISM_CHECK(init_res.ok);
   PRISM_CHECK(PrismProfileLoader::GetActive() != nullptr);
-  PRISM_CHECK(PrismProfileLoader::GetActive()->profile_id == "prof-v005-alpha");
+  PRISM_CHECK(PrismProfileLoader::GetActive()->profile_id == "prof-loader-alpha");
   PrismProfileLoader::ResetForTesting();
   PRISM_CHECK(PrismProfileLoader::GetActive() == nullptr);
 }

@@ -61,6 +61,6 @@ int main() {
   }
   for (auto& th : threads) th.join();
   assert(failures.load() == 0);
-  std::cout << "CPP20_CABI_V007_STRESS_PASS (8 threads x 40 iters x 8 symbols = 0 failures)" << std::endl;
+  std::cout << "CPP20_CABI_CORE_STRESS_PASS (8 threads x 40 iters x 8 symbols = 0 failures)" << std::endl;
   return 0;
 }

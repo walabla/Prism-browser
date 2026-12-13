@@ -1,5 +1,5 @@
 // Copyright 2026 Prism Browser Contributors. SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v18.0.0 (Wave 15) — C++20 Unit Tests (#33 WebAuthn FIDO2, #34 Hardware Bus Guard, WebGL Limits)
+// Prism Browser — C++20 Unit Tests (#33 WebAuthn FIDO2, #34 Hardware Bus Guard, WebGL Limits)
 
 #include <cassert>
 #include <cmath>
@@ -292,6 +292,6 @@ int main() {
   TestWebAuthnFido2();
   TestHardwareBusGuard();
   TestWebGlLimitsHardening();
-  std::cout << "Prism Wave 15 C++20 tests (#33 webauthn_fido2, #34 hardware_bus, WebGL limits) PASSED.\n";
+  std::cout << "CPP20_ENGINE_HARDWARE_GUARDS_PASS (#33 webauthn_fido2, #34 hardware_bus, WebGL limits)\n";
   return 0;
 }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v0.1.0-alpha.8 — Live Profile Migrator & Native Loopback Proxy Relay Pool (C++20 prismd)
+// Prism Browser v0.1.0-alpha.90 — Live Profile Migrator & Native Loopback Proxy Relay Pool (C++20 prismd)
 // Zero third-party Dart dependencies (Flutter SDK + dart:convert + PrismApiClient).
 
 import 'dart:convert';

@@ -54,7 +54,10 @@ test-extended:
 
 SANITIZER_TESTS := \
 	test_profile_launch_verification \
-	test_engine_invariants
+	test_engine_invariants \
+	test_overlay_modules \
+	test_adversarial_stress \
+	test_engine_thread_safety
 
 test-sanitizers:
 	@set -e; \
@@ -66,6 +69,6 @@ test-sanitizers:
 	done
 
 clean:
-	rm -f $(CORE_TESTS) $(EXTENDED_TESTS)
+	rm -f $(CORE_TESTS) $(EXTENDED_TESTS) $(addsuffix _san,$(SANITIZER_TESTS))
 
 .PHONY: all test test-extended test-sanitizers clean

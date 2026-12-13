@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v0.1.0-alpha.8 — Live Automation, CDP & Native Engine Studio (C++20 prismd)
+// Prism Browser v0.1.0-alpha.90 — Live Automation, CDP & Native Engine Studio (C++20 prismd)
 // Zero third-party Dart dependencies (Flutter SDK + dart:convert + PrismApiClient).
 // Strict architectural invariant: native C++20 engine isolation with zero JS injection.
 
@@ -187,25 +187,25 @@ class _AutomationAndAgentScreenState extends State<AutomationAndAgentScreen>
 
     return switch (_framework) {
       AutomationFramework.patchrightTs =>
-        "// Prism Browser v0.1.0-alpha.8 — Native C++20 Engine Isolation (Zero JS Injection)\n"
+        "// Prism Browser v0.1.0-alpha.90 — Native C++20 Engine Isolation (Zero JS Injection)\n"
         "import { chromium } from 'patchright';\n"
         "const browser = await chromium.connectOverCDP('$ws');\n"
         "const page = browser.contexts()[0].pages()[0];\n"
         "await page.goto('https://example.com');",
       AutomationFramework.playwrightTs =>
-        "// Prism Browser v0.1.0-alpha.8 — Native C++20 Engine Isolation (Zero JS Injection)\n"
+        "// Prism Browser v0.1.0-alpha.90 — Native C++20 Engine Isolation (Zero JS Injection)\n"
         "import { chromium } from 'playwright-core';\n"
         "const browser = await chromium.connectOverCDP('$ws');\n"
         "const page = await browser.contexts()[0].newPage();\n"
         "await page.goto('https://example.com');",
       AutomationFramework.puppeteerTs =>
-        "// Prism Browser v0.1.0-alpha.8 — Native C++20 Engine Isolation (Zero JS Injection)\n"
+        "// Prism Browser v0.1.0-alpha.90 — Native C++20 Engine Isolation (Zero JS Injection)\n"
         "import puppeteer from 'puppeteer-core';\n"
         "const browser = await puppeteer.connect({ browserWSEndpoint: '$ws', defaultViewport: null });\n"
         "const page = await browser.newPage();\n"
         "await page.goto('https://example.com');",
       AutomationFramework.prismdCurl =>
-        "# Prism Browser v0.1.0-alpha.8 — C++20 prismd Control Plane REST\n"
+        "# Prism Browser v0.1.0-alpha.90 — C++20 prismd Control Plane REST\n"
         "curl -sS -X POST '${_client.baseUrl}/api/v1/profiles/$encodedId/launch' \\\n"
         "  -H 'Content-Type: application/json' \\\n"
         "  -H 'Sec-Fetch-Site: same-origin' \\\n"
@@ -218,7 +218,7 @@ class _AutomationAndAgentScreenState extends State<AutomationAndAgentScreen>
   Map<String, Map<String, dynamic>> _buildAgentTemplates() {
     final String baseUrl = _client.baseUrl;
     final String version =
-        _health?['version']?.toString() ?? 'v0.1.0-alpha.8';
+        _health?['version']?.toString() ?? 'v0.1.0-alpha.90';
     return <String, Map<String, dynamic>>{
       'claude_desktop': <String, dynamic>{
         'prismdControlPlane': <String, dynamic>{
@@ -288,7 +288,7 @@ class _AutomationAndAgentScreenState extends State<AutomationAndAgentScreen>
 
     final String snippet = _buildSnippet();
     final String daemonVersion =
-        _health?['version']?.toString() ?? 'v0.1.0-alpha.8';
+        _health?['version']?.toString() ?? 'v0.1.0-alpha.90';
 
     return Column(
       children: [

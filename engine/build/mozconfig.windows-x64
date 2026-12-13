@@ -6,6 +6,10 @@ ac_add_options --target=x86_64-pc-windows-msvc
 ac_add_options --enable-release
 ac_add_options --enable-optimize="-O2"
 ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+mk_add_options MOZ_MAKE_FLAGS="-j2"
+export CARGO_BUILD_JOBS=2
+export RUSTFLAGS="-C debuginfo=0"
 ac_add_options --disable-tests
 ac_add_options --disable-crashreporter
 ac_add_options --disable-updater

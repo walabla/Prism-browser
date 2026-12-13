@@ -1,5 +1,5 @@
 // Copyright 2026 Prism Browser Contributors. SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v17.0.0 (Wave 14)
+// Prism Browser
 // Profile-Isolated Credential & Autofill Boundary Enforcement
 // Copyright (c) 2026 Prism Browser Project.
 // Standalone, zero-dependency C++20 implementation.

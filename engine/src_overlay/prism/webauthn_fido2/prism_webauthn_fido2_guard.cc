@@ -1,5 +1,5 @@
 // Copyright 2026 Prism Browser Contributors. SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v18.0.0 (Wave 15) — Module #33: Isolated Virtual WebAuthn / CTAP2 Authenticator Guard
+// Prism Browser — Module #33: Isolated Virtual WebAuthn / CTAP2 Authenticator Guard
 
 #include "prism_webauthn_fido2_guard.h"
 

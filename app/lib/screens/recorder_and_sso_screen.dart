@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v0.1.0-alpha.8 — Visual [eN] Macro Recorder & Enterprise Security Studio (C++20 prismd)
+// Prism Browser v0.1.0-alpha.90 — Visual [eN] Macro Recorder & Enterprise Security Studio (C++20 prismd)
 // Zero third-party Dart dependencies (Flutter SDK + dart:convert + dart:math + PrismApiClient).
 // Strict architectural invariant: native C++20 engine isolation with zero JS injection.
 
@@ -96,7 +96,7 @@ class MacroCodeExporter {
           cdpEndpoint: cdpEndpoint,
         ),
       ExportFormat.macroJson => const JsonEncoder.withIndent('  ').convert({
-          'schemaVersion': 'prism.macro.v0.1.0-alpha.8',
+          'schemaVersion': 'prism.macro.v0.1.0-alpha.90',
           'name': macroName,
           'cdpEndpoint': cdpEndpoint,
           'humanizeTiming': humanizeTiming,
@@ -123,7 +123,7 @@ class MacroCodeExporter {
   }) {
     final StringBuffer buf = StringBuffer()
       ..writeln(
-        '// Prism Browser v0.1.0-alpha.8 — Native C++20 CDP Export ($macroName)',
+        '// Prism Browser v0.1.0-alpha.90 — Native C++20 CDP Export ($macroName)',
       )
       ..writeln(
         '// Architectural invariant: zero JS injection; isolation is enforced in C++20 engine.',

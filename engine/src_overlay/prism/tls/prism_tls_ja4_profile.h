@@ -12,7 +12,7 @@
 
 namespace prism::tls {
 
-// Supported Chromium milestone window for Prism Browser v7.0.0 (Wave 4).
+// Supported Chromium milestone window for Prism Browser.
 inline constexpr uint32_t kMinChromiumMilestone = 144;
 inline constexpr uint32_t kMaxChromiumMilestone = 158;
 

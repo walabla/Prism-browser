@@ -3764,7 +3764,7 @@ private final class LoopbackRedirectBlocker: NSObject, URLSessionTaskDelegate, @
 public final class PrismDaemonCompanionClient: @unchecked Sendable {
   public static let defaultBaseURL = URL(string: "http://127.0.0.1:17777")!
   public static let contractParityVersion = "v0.1.0-alpha.90"
-  public static let clientUserAgent = "prism-ios-companion/0.1.0-alpha.35"
+  public static let clientUserAgent = "prism-ios-companion/0.1.0-alpha.90"
   public static let defaultMaxResponseBytes = 16 * 1024 * 1024
 
   public static let pathHealth = "/api/v1/health"

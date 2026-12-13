@@ -63,7 +63,7 @@ void main() {
     'Migrator & Pool',
     'Policy & Mesh',
     'Recorder & SSO',
-    'SIEM Audit & CDP Shield',
+    'SIEM & CDP',
   ];
 
   group('PrismStudioTheme — Obsidian Dark/Light Tokens', () {

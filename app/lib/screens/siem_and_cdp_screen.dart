@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v0.1.0-alpha.6 — Tamper-Evident SHA-256 Audit Ledger & Process Telemetry Screen
+// Prism Browser v0.1.0-alpha.90 — Tamper-Evident SHA-256 Audit Ledger & Process Telemetry Screen
 // Zero third-party Dart packages (dart:* and package:flutter/* only).
 
 import 'dart:async';
@@ -250,7 +250,7 @@ class _SiemAndCdpScreenState extends State<SiemAndCdpScreen>
         return _ledger
             .map(
               (AuditLedgerEntry e) =>
-                  'CEF:0|Prism|PrismBrowser|0.1.0-alpha.6|SEQ-${e.sequence}|${e.event}|3|msg=${e.detail} cs1=${e.hash}',
+                  'CEF:0|Prism|PrismBrowser|0.1.0-alpha.90|SEQ-${e.sequence}|${e.event}|3|msg=${e.detail} cs1=${e.hash}',
             )
             .join('\n');
       case SiemExportFormat.rfc5424:

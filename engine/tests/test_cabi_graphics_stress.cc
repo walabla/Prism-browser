@@ -47,6 +47,6 @@ int main() {
   }
   for (auto& th : threads) th.join();
   assert(failures.load() == 0);
-  std::cout << "CPP20_CABI_V009_12SYM_STRESS_PASS (8 threads x 50 iters = 0 failures)" << std::endl;
+  std::cout << "CPP20_CABI_GRAPHICS_STRESS_PASS (8 threads x 50 iters = 0 failures)" << std::endl;
   return 0;
 }

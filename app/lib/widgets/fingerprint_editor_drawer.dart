@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // app/lib/widgets/fingerprint_editor_drawer.dart
-// Prism Browser v0.1.0-alpha.7 — 15-Surface Hardware Fingerprint Editor Drawer (C++20 prismd)
+// Prism Browser v0.1.0-alpha.90 — 15-Surface Hardware Fingerprint Editor Drawer (C++20 prismd)
 // Supports Desktop (Windows, Linux, macOS) and Android 15 hardware anchors.
 // Zero third-party Dart dependencies (Flutter SDK & Dart core only).
 

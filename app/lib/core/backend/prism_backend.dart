@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Prism Browser v0.1.0-alpha.8 — Platform Backend Contract & Native C++20 prismd Manager
+// Prism Browser v0.1.0-alpha.90 — Platform Backend Contract & Native C++20 prismd Manager
 // Zero third-party Dart dependencies (Dart SDK + Flutter SDK only).
 // Zero Python runtime dependency: desktop connects to and manages the native C++20 `prismd` binary.
 
